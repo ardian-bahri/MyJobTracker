@@ -29,6 +29,14 @@
 .textarea { resize: vertical; min-height: 80px; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
 .error-text { color: var(--c-rejected); font-size: 13px; }
+.pw-wrap { position: relative; display: flex; align-items: center; }
+.pw-wrap .input { padding-right: 40px; }
+.pw-toggle {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border: 0; background: none; border-radius: 7px;
+  color: var(--muted); display: grid; place-items: center; padding: 0;
+}
+.pw-toggle:hover { background: var(--bg); color: var(--text); }
 
 /* Badges */
 .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }

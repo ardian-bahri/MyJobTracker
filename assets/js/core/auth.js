@@ -59,4 +59,15 @@ window.MJT = window.MJT || {};
       location.href = loginPath();
     }
   };
+
+  document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = btn.parentElement.querySelector('input');
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+      btn.querySelector('.eye-open').classList.toggle('hidden', show);
+      btn.querySelector('.eye-closed').classList.toggle('hidden', !show);
+    });
+  });
 })(window.MJT);
