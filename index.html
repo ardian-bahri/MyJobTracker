@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyJobTracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div id="app"><div class="boot">Memuat…</div></div>
+  <!-- vendor + config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <!-- core -->
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/seed.js"></script>
+  <script src="assets/js/core/router.js"></script>
+  <!-- components -->
+  <script src="assets/js/components/toast.js"></script>
+  <script src="assets/js/components/modal.js"></script>
+  <script src="assets/js/components/app-form.js"></script>
+  <script src="assets/js/components/reminder-form.js"></script>
+  <script src="assets/js/components/charts.js"></script>
+  <script src="assets/js/components/layout.js"></script>
+  <!-- pages -->
+  <script src="assets/js/pages/dashboard.js"></script>
+  <script src="assets/js/pages/applications.js"></script>
+  <script src="assets/js/pages/application-detail.js"></script>
+  <script src="assets/js/pages/tracker.js"></script>
+  <script src="assets/js/pages/calendar.js"></script>
+  <script src="assets/js/pages/analytics.js"></script>
+  <script src="assets/js/pages/profile.js"></script>
+  <script>
+    (async function () {
+      try {
+        await MJT.auth.init();
+        if (!MJT.auth.require()) return;
+        await MJT.store.load();
+        MJT.router.start();
+      } catch (e) {
+        console.error(e);
+        document.getElementById('app').innerHTML = '<div class="boot">Gagal memuat data. Periksa koneksi lalu refresh.</div>';
+      }
+    })();
+  </script>
+</body>
+</html>
